@@ -421,6 +421,11 @@ fn combining_letter(letter: &str) -> Option<char> {
     }
 }
 
+/// Whether `sign` is a minus, typed as a hyphen or as the true minus sign
+fn is_minus(sign: &str) -> bool {
+    matches!(sign, "-" | "−")
+}
+
 /// Whether `expr` is nothing but a minus prefixing the operand after it
 fn is_negation(expr: &Expression<'_>) -> bool {
     only(
@@ -501,7 +506,7 @@ impl<'a> Operand<'a> for Simple<'a> {
 
     fn is_negated(&self) -> bool {
         match self {
-            Simple::Signed(signed) => signed.sign == "-" && signed.operand().is_present(),
+            Simple::Signed(signed) => is_minus(signed.sign) && signed.operand().is_present(),
             simple => paren_contents(simple).is_some_and(is_negation),
         }
     }
@@ -536,7 +541,7 @@ impl<'a> Operand<'a> for ScriptFunc<'a> {
 
     fn is_negated(&self) -> bool {
         match self {
-            ScriptFunc::Signed(signed) => signed.sign == "-" && signed.operand().is_present(),
+            ScriptFunc::Signed(signed) => is_minus(signed.sign) && signed.operand().is_present(),
             func => func.as_simple().is_some_and(Operand::is_negated),
         }
     }
@@ -2047,6 +2052,15 @@ mod tests {
         assert_eq!(render("1/-2"), "¹⁄₋₂");
         assert_eq!(render("1/-x"), "¹⁄₋ₓ");
         assert_eq!(render("frac 1 -2"), "¹⁄₋₂");
+    }
+
+    #[test]
+    fn the_true_minus_sign_is_a_minus() {
+        assert_eq!(render("x^−1"), "x⁻¹");
+        assert_eq!(render("x_(n−1)"), "xₙ₋₁");
+        for (inp, hyphen) in [("1/−x", "1/-x"), ("1/(−x)", "1/(-x)"), ("a/(−2)", "a/(-2)")] {
+            assert_eq!(render(inp), render(hyphen), "{inp}");
+        }
     }
 
     #[test]
