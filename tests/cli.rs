@@ -206,7 +206,11 @@ fn skin_tone() {
 
 #[test]
 fn only_long_help_lists_every_skin_tone() {
-    let short = run(&["-h"], "");
+    // help wraps to the terminal's width, which can split the phrase looked for
+    let short = run(&["-h"], "")
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ");
     assert!(short.contains("two different ones joined by -and-"));
     assert!(!short.contains("dark-and-medium-dark"));
     assert!(run(&["--help"], "").contains("dark-and-medium-dark"));
