@@ -430,9 +430,9 @@ mod tests {
     #[test]
     fn mapping() {
         // the tokens whose unicode form is the token itself
-        const WRITTEN_AS_TYPED: [&str; 21] = [
-            "/", "^", "_", ",", "+", "-", "−", "=", ":=", "<", ">", "!", "%", "(", "[", "{", ")",
-            "]", "}", "|", "||",
+        const WRITTEN_AS_TYPED: [&str; 24] = [
+            "/", "^", "_", ",", "+", "-", "−", "=", ":=", "<", ">", "...", "…", "!", "%", "(", "[",
+            "{", ")", "]", "}", "|", "||", "ϵ",
         ];
         for entry in &ASCIIMATH_TOKENS {
             let string = entry.spelling;
