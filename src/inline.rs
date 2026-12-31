@@ -1960,7 +1960,7 @@ mod tests {
         // greek letters with a superscript form
         assert_eq!(
             render("x^(alpha beta gamma delta epsilon theta iota phi varphi chi)"),
-            "xᵅᵝᵞᵟᵋᶿᶥᵠᶲᵡ"
+            "xᵅᵝᵞᵟᵋᶿᶥᶲᵠᵡ"
         );
     }
 
@@ -1969,7 +1969,8 @@ mod tests {
         assert_eq!(render("x_beta"), "xᵦ");
         assert_eq!(render("x_gamma"), "xᵧ");
         assert_eq!(render("x_rho"), "xᵨ");
-        assert_eq!(render("x_phi"), "xᵩ");
+        assert_eq!(render("x_varphi"), "xᵩ");
+        assert_eq!(render("x_phi"), "x_ϕ");
         assert_eq!(render("x_chi"), "xᵪ");
     }
 

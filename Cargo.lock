@@ -54,9 +54,9 @@ dependencies = [
 
 [[package]]
 name = "asciimath-parser"
-version = "0.7.0"
+version = "0.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "08a39f10e59ad84d890912d4d45a80c53931cd90660c8cc3cc8e410ef435beec"
+checksum = "2ebf70621edfeabfdc69334975d8a6cfcede03aba0e57719fc3a6dc48e4e292e"
 dependencies = [
  "rustc-hash",
  "unicode-segmentation",
