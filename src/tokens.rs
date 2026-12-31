@@ -181,7 +181,7 @@ pub(crate) fn superscript_char(inp: char) -> Option<char> {
         'β' => Some('ᵝ'),
         'γ' => Some('ᵞ'),
         'δ' => Some('ᵟ'),
-        'ε' => Some('ᵋ'),
+        'ε' | 'ɛ' => Some('ᵋ'),
         'θ' => Some('ᶿ'),
         'ι' => Some('ᶥ'),
         'ϕ' => Some('ᶲ'),
@@ -256,6 +256,7 @@ pub(crate) fn bold_map(inp: char) -> char {
         'ϴ' => '\u{1d6b9}',
         chr @ 'α'..='ω' => map_range(chr, '\u{03b1}', '\u{1d6c2}'),
         '∂' => '𝛛',
+        'ɛ' => '𝛆',
         'ϵ' => '𝛜',
         'ϑ' => '𝛝',
         'ϰ' => '𝛞',
@@ -301,6 +302,7 @@ pub(crate) fn italic_map(inp: char) -> char {
         'ϴ' => '\u{1d6f3}',
         chr @ 'α'..='ω' => map_range(chr, '\u{03b1}', '\u{1d6fc}'),
         '∂' => '𝜕',
+        'ɛ' => '𝜀',
         'ϵ' => '𝜖',
         'ϑ' => '𝜗',
         'ϰ' => '𝜘',
@@ -474,7 +476,7 @@ mod tests {
             .chain('0'..='9')
             .chain('Α'..='Ω')
             .chain('α'..='ω')
-            .chain(['∂', 'ϵ', 'ϑ', 'ϰ', 'ϕ', 'ϱ', 'ϖ', '∇'])
+            .chain(['∂', 'ɛ', 'ϵ', 'ϑ', 'ϰ', 'ϕ', 'ϱ', 'ϖ', '∇'])
             .collect();
         for _ in 0..3 {
             let mut new_chars = HashSet::new();
@@ -504,6 +506,17 @@ mod tests {
         assert_eq!(super::bold_map('α'), '\u{1d6c2}');
         assert_eq!(super::bold_map('β'), '\u{1d6c3}');
         assert_eq!(super::bold_map('ω'), '\u{1d6da}');
+    }
+
+    #[test]
+    fn open_epsilon() {
+        assert_eq!(super::superscript_char('ɛ'), Some('ᵋ'));
+        assert_eq!(super::subscript_char('ɛ'), None);
+        assert_eq!(super::bold_map('ɛ'), '\u{1d6c6}');
+        assert_eq!(super::italic_map('ɛ'), '\u{1d700}');
+        assert_eq!(super::italic_map(super::bold_map('ɛ')), '\u{1d73a}');
+        assert_eq!(super::bold_map(super::italic_map('ɛ')), '\u{1d73a}');
+        assert_eq!(super::sans_map(super::bold_map('ɛ')), '\u{1d774}');
     }
 
     #[test]
